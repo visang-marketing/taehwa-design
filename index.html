@@ -24,11 +24,11 @@
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
-<a class="skip" href="#contact">견적 문의로 바로가기</a>
+<a class="skip" href="#contact">무료 시안 신청으로 바로가기</a>
 
 <header class="top">
   <a class="brand" href="#hero"><img src="img/logo-mark.webp" width="139" height="160" alt="">태화디자인</a>
-  <nav aria-label="주요 메뉴"><a href="#about">대표 소개</a><a href="#work">포트폴리오</a><a href="#contact">견적 문의</a></nav>
+  <nav aria-label="주요 메뉴"><a href="#about">대표 소개</a><a href="#work">포트폴리오</a><a href="#contact">무료 시안</a></nav>
   <a class="call" href="tel:010-9980-0041">010-9980-0041</a>
 </header>
 
@@ -70,6 +70,7 @@
     <h1><span class="latin" lang="en">TAEHWA</span><span class="ko">태화디자인 포트폴리오</span></h1>
     <p class="line1"><span class="w a">그린 대로</span> <span class="w b">짓습니다.</span></p>
     <p class="line2">부산·경남 상가와 사무실 인테리어</p>
+    <a class="hero-go" href="#contact">내 공간 사진으로 무료 시안 받기</a>
   </div>
 </section>
 
@@ -164,6 +165,7 @@
         <input type="range" min="0" max="100" value="50" aria-label="공사 전후 비교, 좌우로 움직이세요">
       </div>
       <figcaption>천경해운 18층. 가운데 손잡이를 좌우로 밀어 보세요.</figcaption>
+      <a class="ba-go" href="#contact">내 공간은 어떻게 바뀔지 보기</a>
     </figure>
   </div>
 </section>
@@ -177,9 +179,9 @@
   <div class="wrap">
     <h2>이렇게 진행합니다</h2>
     <ol>
-      <li><b>상담 신청</b><p>위치와 평수, 원하는 시기만 알려주시면 됩니다.</p></li>
-      <li><b>현장 방문</b><p>공간을 실측하고 불편한 점과 원하는 분위기를 듣습니다.</p></li>
-      <li><b>3D 시안과 견적서</b><p>완성 모습을 먼저 보고, 항목별로 적힌 견적서를 받습니다.</p></li>
+      <li><b>무료 시안 신청</b><p>업종과 평수, 지금 공간 사진을 남겨주세요.</p></li>
+      <li><b>통화와 1차 시안</b><p>원하는 분위기를 듣고, 보내주신 사진에 입힌 시안과 예상 견적 범위를 보내드립니다.</p></li>
+      <li><b>현장 방문과 3D 시안</b><p>실측한 치수로 3D 시안을 만들고, 항목별로 적힌 견적서를 드립니다.</p></li>
       <li><b>계약과 시공</b><p>공정이 끝날 때마다 확인하고 결제합니다. <span class="nb">잔금 30%는</span> 완공을 확인한 뒤에 치릅니다.</p></li>
     </ol>
   </div>
@@ -188,39 +190,59 @@
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
     <div class="lead">
-      <h2>견적 문의</h2>
-      <p class="big">이름과 연락처만 남기셔도 됩니다.<br>영업일 기준 24시간 안에 연락드립니다.</p>
+      <h2>사진 한 장이면<br>시안부터 보여드립니다</h2>
+      <p class="big">업종과 평수를 알려주세요. 디자인 시안과 예상 견적 범위를 무료로 보내드립니다.</p>
       <img class="lead-img" src="img/contact.webp" width="1151" height="863" loading="lazy" alt="사무실 공사 현장에서 서류에 점검 내용을 적는 모습">
-      <div class="ways">
+    </div>
+    <div class="apply">
+    <noscript><p class="status">이 화면에서는 신청 폼을 쓸 수 없습니다. 010-9980-0041로 전화해 주세요.</p></noscript>
+    <form id="form" method="post" novalidate>
+      <p class="prog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="now">3단계 중 1단계</span></p>
+      <p class="ref" hidden><span></span><button type="button" aria-label="참고 현장 지우기">지우기</button></p>
+      <input type="hidden" name="ref">
+      <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="step" data-step="1">
+        <h3 tabindex="-1">공간을 알려주세요</h3>
+        <fieldset><legend>어떤 공간인가요?</legend><div class="chips"><label><input type="radio" name="space" value="카페·음식점" aria-describedby="e-space"><span>카페·음식점</span></label><label><input type="radio" name="space" value="사무실" aria-describedby="e-space"><span>사무실</span></label><label><input type="radio" name="space" value="매장" aria-describedby="e-space"><span>매장</span></label><label><input type="radio" name="space" value="뷰티·병원" aria-describedby="e-space"><span>뷰티·병원</span></label><label><input type="radio" name="space" value="그 밖의 공간" aria-describedby="e-space"><span>그 밖의 공간</span></label></div><p class="err" id="e-space"></p></fieldset>
+        <fieldset><legend>몇 평쯤 되나요?</legend><div class="chips"><label><input type="radio" name="size" value="15평 이하" aria-describedby="e-size"><span>15평 이하</span></label><label><input type="radio" name="size" value="15~30평" aria-describedby="e-size"><span>15~30평</span></label><label><input type="radio" name="size" value="30~60평" aria-describedby="e-size"><span>30~60평</span></label><label><input type="radio" name="size" value="60~200평" aria-describedby="e-size"><span>60~200평</span></label><label><input type="radio" name="size" value="200평 이상" aria-describedby="e-size"><span>200평 이상</span></label><label><input type="radio" name="size" value="아직 몰라요" aria-describedby="e-size"><span>아직 몰라요</span></label></div><p class="err" id="e-size"></p></fieldset>
+        <div class="row"><button class="next" type="button">다음</button></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h3 tabindex="-1">지금 모습을 보여주세요</h3>
+        <div class="f">
+          <p class="lab" id="l-pic">공간 사진 <em>선택, 3장까지</em></p>
+          <ul class="pics" aria-label="담은 사진"></ul>
+          <label class="add"><input type="file" id="pic" accept="image/*" multiple aria-labelledby="l-pic t-pic" aria-describedby="h-pic e-pic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h4l1.6-2.5h5.8L16.5 8h4v11h-17z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span id="t-pic">사진 찍기 또는 고르기</span></label>
+          <p class="hint" id="h-pic">입구에서 안쪽이 다 보이게 한 장이면 됩니다. 아직 공간이 없으면 넘어가셔도 됩니다.</p>
+          <p class="err" id="e-pic" role="status"></p>
+        </div>
+        <fieldset><legend>생각하신 예산이 있나요? <em>선택</em></legend><div class="chips"><label><input type="radio" name="budget" value="3천만 원 이하"><span>3천만 원 이하</span></label><label><input type="radio" name="budget" value="3천~5천만 원"><span>3천~5천만 원</span></label><label><input type="radio" name="budget" value="5천만~1억 원"><span>5천만~1억 원</span></label><label><input type="radio" name="budget" value="1억 원 이상"><span>1억 원 이상</span></label><label><input type="radio" name="budget" value="아직 몰라요"><span>아직 몰라요</span></label></div></fieldset>
+        <div class="row"><button class="prev" type="button">이전</button><button class="next" type="button">사진 없이 다음</button></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h3 tabindex="-1">시안을 어디로 보내드릴까요?</h3>
+        <div class="two">
+          <div class="f"><label for="name">이름 <em>필수</em></label><input id="name" name="name" autocomplete="name" maxlength="30" required aria-describedby="e-name" placeholder="홍길동"><p class="err" id="e-name"></p></div>
+          <div class="f"><label for="phone">연락처 <em>필수</em></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" required aria-describedby="e-phone" placeholder="010-0000-0000"><p class="err" id="e-phone"></p></div>
+        </div>
+        <fieldset><legend>시안 방향을 정하려고 짧게 전화드립니다. 언제가 편하세요?</legend><div class="chips"><label><input type="radio" name="call" value="언제든" checked><span>언제든</span></label><label><input type="radio" name="call" value="오전"><span>오전</span></label><label><input type="radio" name="call" value="오후"><span>오후</span></label><label><input type="radio" name="call" value="저녁"><span>저녁</span></label><label><input type="radio" name="call" value="문자 먼저"><span>문자 먼저</span></label></div></fieldset>
+        <div class="agree"><label><input type="checkbox" id="agree" name="agree" value="동의" required aria-describedby="e-agree"><span>개인정보 수집·이용에 동의합니다 <em>필수</em></span></label>
+          <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 업종, 평수, 예산, 공간 사진<br>이용 목적: 시안 제작, 견적 상담과 회신<br>보관 기간: 상담 종료 후 6개월, 이후 삭제<br>접수 관리: 비상기획(태화디자인 온라인 문의 접수 대행)<br>보내주신 사진은 시안 제작과 상담에만 씁니다.<br>동의하지 않으실 수 있으며, 그 경우 전화로 문의해 주세요.</p></details>
+          <p class="err" id="e-agree"></p></div>
+        <div class="row"><button class="prev" type="button">이전</button><button class="send" type="submit">무료 시안 받기</button></div>
+      </div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" hidden tabindex="-1"><h3>신청이 접수됐습니다.</h3><p class="d-call"></p><p class="d-pic"></p><a class="d-kakao kakao" href="https://pf.kakao.com/_DIjTK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.4 6.2l-.9 3.4c-.1.3.2.5.5.4l4-2.7c.5 0 .9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.6 12 3.6z"/></svg>카톡으로 공간 사진 보내기</a></div>
+    <p class="note">1차 시안은 참고용 이미지라 실제 시공과 다를 수 있습니다. 정식 견적은 현장을 실측한 뒤 드립니다.</p>
+    </div>
+    <div class="ways">
         <a class="tel" href="tel:010-9980-0041"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4.3-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4.3 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span><b>전화하기</b>010-9980-0041</span></a>
         <a class="kakao" href="https://pf.kakao.com/_DIjTK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.4 6.2l-.9 3.4c-.1.3.2.5.5.4l4-2.7c.5 0 .9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.6 12 3.6z"/></svg><span><b>카톡 문의</b>태화디자인 채널</span></a>
       </div>
-    </div>
-    <noscript><p class="status">이 화면에서는 문의 폼을 쓸 수 없습니다. 010-9980-0041로 전화해 주세요.</p></noscript>
-    <form id="form" method="post" novalidate>
-      <p class="ref" hidden><span></span><button type="button" aria-label="참고 현장 지우기">지우기</button></p>
-      <input type="hidden" name="ref">
-      <div class="two">
-        <div class="f"><label for="name">이름 <em>필수</em></label><input id="name" name="name" autocomplete="name" maxlength="30" required aria-describedby="e-name" placeholder="홍길동"><p class="err" id="e-name"></p></div>
-        <div class="f"><label for="phone">연락처 <em>필수</em></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" required aria-describedby="e-phone" placeholder="010-0000-0000"><p class="err" id="e-phone"></p></div>
-      </div>
-      <fieldset><legend>어떤 공간인가요?</legend><div class="chips">
-        <label><input type="radio" name="space" value="카페·음식점"><span>카페·음식점</span></label><label><input type="radio" name="space" value="사무실"><span>사무실</span></label><label><input type="radio" name="space" value="매장"><span>매장</span></label><label><input type="radio" name="space" value="뷰티·병원"><span>뷰티·병원</span></label><label><input type="radio" name="space" value="그 밖의 공간"><span>그 밖의 공간</span></label></div></fieldset>
-      <div class="two">
-        <div class="f"><label for="area">지역</label><input id="area" name="area" maxlength="60" placeholder="예: 부산 해운대구"></div>
-        <div class="f"><label for="size">평수</label><input id="size" name="size" maxlength="20" placeholder="예: 30평"></div>
-      </div>
-      <fieldset><legend>답은 어떻게 받으시겠어요?</legend><div class="chips">
-        <label><input type="radio" name="reply" value="전화" checked><span>전화</span></label><label><input type="radio" name="reply" value="문자"><span>문자</span></label><label><input type="radio" name="reply" value="카카오톡"><span>카카오톡</span></label></div></fieldset>
-      <div class="f"><label for="memo">하고 싶은 말</label><textarea id="memo" name="memo" rows="4" maxlength="1000" placeholder="희망 공사 시기, 예산, 지금 불편한 점을 편하게 적어주세요."></textarea></div>
-      <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="agree"><label><input type="checkbox" id="agree" name="agree" value="동의" required aria-describedby="e-agree"><span>개인정보 수집·이용에 동의합니다 <em>필수</em></span></label>
-        <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 입력하신 공간 정보와 문의 내용<br>이용 목적: 견적 상담과 회신<br>보관 기간: 상담 종료 후 6개월, 이후 삭제<br>접수 관리: 비상기획(태화디자인 온라인 문의 접수 대행)<br>동의하지 않으실 수 있으며, 그 경우 전화로 문의해 주세요.</p></details>
-        <p class="err" id="e-agree"></p></div>
-      <button class="send" type="submit">견적 문의 보내기</button>
-      <p class="status" role="status" aria-live="polite"></p>
-    </form>
-    <div class="done" hidden tabindex="-1"><h3>문의가 접수됐습니다.</h3><p>영업일 기준 24시간 안에 <span></span> 연락드리겠습니다.<br>급하시면 010-9980-0041로 전화 주세요.</p></div>
   </div>
 </section>
 </main>
@@ -231,12 +253,12 @@
   <p class="links"><a href="https://www.instagram.com/taehwadesign/" target="_blank" rel="noopener">인스타그램</a><a href="https://blog.naver.com/stylist932" target="_blank" rel="noopener">네이버 블로그 1</a><a href="https://blog.naver.com/stylist931" target="_blank" rel="noopener">네이버 블로그 2</a><a href="https://pf.kakao.com/_DIjTK" target="_blank" rel="noopener">카카오톡 채널</a></p>
 </div></footer>
 
-<div class="dock" aria-label="빠른 상담"><a href="tel:010-9980-0041"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4.3-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4.3 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>전화하기</a><a class="kakao" href="https://pf.kakao.com/_DIjTK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.4 6.2l-.9 3.4c-.1.3.2.5.5.4l4-2.7c.5 0 .9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.6 12 3.6z"/></svg>카톡 문의</a><a class="go" href="#contact">견적 받기</a></div>
+<div class="dock" aria-label="빠른 상담"><a href="tel:010-9980-0041"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4.3-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4.3 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>전화하기</a><a class="kakao" href="https://pf.kakao.com/_DIjTK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.4 6.2l-.9 3.4c-.1.3.2.5.5.4l4-2.7c.5 0 .9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.6 12 3.6z"/></svg>카톡 문의</a><a class="go" href="#contact">무료 시안 받기</a></div>
 
 <dialog id="view" aria-labelledby="v-name">
   <header><div><h2 id="v-name"></h2><p></p></div><button type="button" class="x" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div class="reel" tabindex="0"></div>
-  <footer><div class="nav"><button type="button" class="pv" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ct"></span><button type="button" class="nx" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="act"><a class="post" target="_blank" rel="noopener">블로그 글</a><button type="button" class="ask">이런 공간 문의하기</button></div></footer>
+  <footer><div class="nav"><button type="button" class="pv" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ct"></span><button type="button" class="nx" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="act"><a class="post" target="_blank" rel="noopener">블로그 글</a><button type="button" class="ask">이 스타일로 시안 받기</button></div></footer>
 </dialog>
 <script type="application/json" id="data">{"fis": {"name": "한국재정정보원 공공기관", "meta": "교육실과 휴게공간 · 부산 중구 · 150평", "post": "stylist932/224042245716", "n": 5}, "jackson": {"name": "잭슨베이플 문정직영점", "meta": "브랜드 카페 · 서울 송파구 · 80평", "post": "stylist932/224316420927", "n": 5}, "yeppeo": {"name": "예뻐졌다 유니시티점", "meta": "에스테틱 · 창원 의창구 · 60평", "post": "stylist932/224373814305", "n": 10}, "hansik": {"name": "복층 한식당", "meta": "2층 구조 음식점", "post": "stylist931/222138005884", "n": 7}, "apt": {"name": "부산 아파트", "meta": "거실·침실·주방·욕실 · 부산", "post": "stylist931/224499698689", "n": 10}, "nz-changwon": {"name": "뉴질랜드1642 창원용호점", "meta": "건강기능식품 매장 · 창원 용호동", "post": "stylist932/224278722065", "n": 7}, "block": {"name": "블럭제빵소", "meta": "베이커리 · 울산·진주·거제 외 · 12개 지점", "post": "stylist931/222136930117", "n": 9, "caps": ["울산점", "양산 물금점", "진주점", "거제 고현점", "거제 상동점", "대구점", "강원도", "", ""]}, "taewon": {"name": "광고·콘텐츠 기업 오피스", "meta": "라운지와 업무공간", "post": "stylist932/224435818778", "n": 17}, "clinic": {"name": "안과 병원", "meta": "대기실과 회복실 · 부산", "post": "stylist932/224211277684", "n": 5}, "grill": {"name": "구이식당 작업장", "meta": "음식점 · 서울 청담동 · 120평", "post": "stylist931/222137950651", "n": 6}, "signiel": {"name": "시그니엘 행사 포토월", "meta": "브랜드 포토월 제작·설치", "post": "", "n": 4, "caps": ["", "", "", "공방에서 제작 중"]}, "hair": {"name": "주헤어", "meta": "헤어샵 · 양산 물금", "post": "stylist931/222137130184", "n": 5}, "cheongyeong18": {"name": "천경해운 18층", "meta": "회의실과 글라스월 · 부산", "post": "stylist932/224241306171", "n": 5}, "nc": {"name": "엔씨소프트서비스", "meta": "사무실 · 부산 동구", "post": "stylist931/224454228581", "n": 4}, "kanggun": {"name": "강군비어", "meta": "스몰비어", "post": "stylist931/222137095281", "n": 6}, "nz-daegu": {"name": "뉴질랜드1642 대구센터점", "meta": "건강식품 매장 · 대구 중구 · 40평", "post": "stylist932/224316420927", "n": 5}, "jackson9": {"name": "잭슨베이플 SK V1점", "meta": "브랜드 카페 · 서울 송파구 · 70평", "post": "stylist932/224042245716", "n": 5}, "pommier": {"name": "쁘띠 르뽀미에", "meta": "베이커리 · 포항·울산·구미 외 · 5개 매장", "post": "stylist931/222137995219", "n": 7, "caps": ["포항 오천농협", "포항 오천농협", "구미 롯데마트", "구미 롯데마트", "울산 진장농협", "현서농협", "김해 일등마트"]}, "booth": {"name": "서울재즈페스티벌 하이볼 바", "meta": "행사 부스 제작 · 서울", "post": "stylist932/224316420927", "n": 3, "caps": ["", "", "제작 중"]}, "dresser": {"name": "DRESSER 303", "meta": "카페 리뉴얼", "post": "stylist931/222137084741", "n": 5}, "cheongyeong17": {"name": "천경해운 17층", "meta": "파티션·배선 교체 · 부산", "post": "stylist932/224342273076", "n": 2}, "soul": {"name": "소울드레서 제주", "meta": "의류매장 · 제주", "post": "stylist931/222137940190", "n": 2}, "suhyup": {"name": "수협중앙회 수산발전기금사무국", "meta": "사무실 이전 · 부산", "post": "stylist932/224480234777", "n": 8}, "nz-seomyeon": {"name": "뉴질랜드1642 서면점", "meta": "매장 부분 리모델링 · 부산 서면", "post": "stylist931/224322844269", "n": 2}, "kids": {"name": "키즈카페", "meta": "놀이·휴게공간 · 부산", "post": "stylist932/224110461456", "n": 6}, "edae": {"name": "이대명과 남천점", "meta": "제과점 · 부산 수영구 · 40평", "post": "stylist932/224042245716", "n": 3}, "rnd": {"name": "잭슨베이플 R&D 개발실", "meta": "디저트 작업실", "post": "stylist931/224424539006", "n": 3}, "bigsol": {"name": "㈜빅솔", "meta": "사무공간 · 부산 동구 · 180평", "post": "stylist932/224042245716", "n": 2}, "corner": {"name": "베이커리코너", "meta": "베이커리 · 경남", "post": "stylist932/224080216753", "n": 2}, "whisky": {"name": "위스키 바", "meta": "주류 매장", "post": "stylist932/224316420927", "n": 1}}</script>
 <script src="config.js"></script>
