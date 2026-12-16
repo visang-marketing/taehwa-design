@@ -197,7 +197,7 @@
     <div class="apply">
     <noscript><p class="status">이 화면에서는 신청 폼을 쓸 수 없습니다. 010-9980-0041로 전화해 주세요.</p></noscript>
     <form id="form" method="post" novalidate>
-      <p class="prog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="now">3단계 중 1단계</span></p>
+      <p class="prog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="now">4단계 중 1단계</span></p>
       <p class="ref" hidden><span></span><button type="button" aria-label="참고 현장 지우기">지우기</button></p>
       <input type="hidden" name="ref">
       <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -210,6 +210,21 @@
       </div>
 
       <div class="step" data-step="2" hidden>
+        <h3 tabindex="-1" id="h-mood">원하는 스타일을 골라주세요</h3>
+        <p class="hint">사진은 모두 태화디자인이 시공한 현장입니다.</p>
+        <fieldset aria-labelledby="h-mood"><div class="moods">
+          <label class="same" hidden><input type="radio" name="mood" value="참고 현장처럼" aria-describedby="e-mood"><img width="480" height="320" alt=""><span><b>참고 현장처럼</b><i></i></span></label>
+          <label><input type="radio" name="mood" value="모던" aria-describedby="e-mood"><img src="img/mood-modern.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><span><b>모던</b><i>깔끔한 선과 면</i></span></label>
+          <label><input type="radio" name="mood" value="우드" aria-describedby="e-mood"><img src="img/mood-wood.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><span><b>우드</b><i>밝은 나무와 따뜻한 조명</i></span></label>
+          <label><input type="radio" name="mood" value="앤티크" aria-describedby="e-mood"><img src="img/mood-antique.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><span><b>앤티크</b><i>짙은 원목과 고가구</i></span></label>
+          <label><input type="radio" name="mood" value="인더스트리얼" aria-describedby="e-mood"><img src="img/mood-industrial.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><span><b>인더스트리얼</b><i>철제 프레임과 노출 조명</i></span></label>
+          <label><input type="radio" name="mood" value="호텔식" aria-describedby="e-mood"><img src="img/mood-hotel.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><span><b>호텔식</b><i>은은한 간접조명</i></span></label>
+          <label class="any"><input type="radio" name="mood" value="추천받기" aria-describedby="e-mood"><span><b>추천받기</b><i>공간에 맞춰 골라 드립니다</i></span></label>
+        </div><p class="err" id="e-mood"></p></fieldset>
+        <div class="row"><button class="prev" type="button">이전</button><button class="next" type="button">다음</button></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
         <h3 tabindex="-1">지금 모습을 보여주세요</h3>
         <div class="f">
           <p class="lab" id="l-pic">공간 사진 <em>선택, 3장까지</em></p>
@@ -222,7 +237,7 @@
         <div class="row"><button class="prev" type="button">이전</button><button class="next" type="button">사진 없이 다음</button></div>
       </div>
 
-      <div class="step" data-step="3" hidden>
+      <div class="step" data-step="4" hidden>
         <h3 tabindex="-1">시안을 어디로 보내드릴까요?</h3>
         <div class="two">
           <div class="f"><label for="name">이름 <em>필수</em></label><input id="name" name="name" autocomplete="name" maxlength="30" required aria-describedby="e-name" placeholder="홍길동"><p class="err" id="e-name"></p></div>
@@ -230,7 +245,8 @@
         </div>
         <fieldset><legend>시안 방향을 정하려고 짧게 전화드립니다. 언제가 편하세요?</legend><div class="chips"><label><input type="radio" name="call" value="언제든" checked><span>언제든</span></label><label><input type="radio" name="call" value="오전"><span>오전</span></label><label><input type="radio" name="call" value="오후"><span>오후</span></label><label><input type="radio" name="call" value="저녁"><span>저녁</span></label><label><input type="radio" name="call" value="문자 먼저"><span>문자 먼저</span></label></div></fieldset>
         <div class="agree"><label><input type="checkbox" id="agree" name="agree" value="동의" required aria-describedby="e-agree"><span>개인정보 수집·이용에 동의합니다 <em>필수</em></span></label>
-          <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 업종, 평수, 예산, 공간 사진<br>이용 목적: 시안 제작, 견적 상담과 회신<br>보관 기간: 상담 종료 후 6개월, 이후 삭제<br>접수 관리: 비상기획(태화디자인 온라인 문의 접수 대행)<br>보내주신 사진은 시안 제작과 상담에만 씁니다.<br>동의하지 않으실 수 있으며, 그 경우 전화로 문의해 주세요.</p></details>
+          <p class="ai">공간 사진은 AI로 시안을 만드는 데 쓰입니다.</p>
+          <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 업종, 평수, 스타일, 예산, 공간 사진<br>이용 목적: 시안 제작, 견적 상담과 회신<br>보관 기간: 상담 종료 후 6개월, 이후 삭제<br>접수 관리: 비상기획(태화디자인 온라인 문의 접수 대행)<br>보내주신 사진은 시안 제작과 상담에만 씁니다.<br>AI 처리: 시안은 구글의 이미지 제작 AI로 만듭니다. 이때 공간 사진과 업종, 평수, 스타일, 예산을 구글로 보내며, 해외 서버에 잠시 저장될 수 있습니다. 이름과 연락처는 보내지 않습니다.<br>동의하지 않으실 수 있으며, 그 경우 전화로 문의해 주세요.</p></details>
           <p class="err" id="e-agree"></p></div>
         <div class="row"><button class="prev" type="button">이전</button><button class="send" type="submit">무료 시안 받기</button></div>
       </div>

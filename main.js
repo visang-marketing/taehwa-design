@@ -159,14 +159,19 @@ $('.ba input').addEventListener('input', e => $('.ba-box').style.setProperty('--
 /* 문의 폼 */
 const form = $('#form'), ref = $('.ref'), status = $('.status', form), send = $('.send');
 const SPACE = { cafe: '카페·음식점', office: '사무실', shop: '매장', beauty: '뷰티·병원', etc: '그 밖의 공간' };
-const setRef = name => {
+const same = $('.same', form);
+const setRef = (name, id) => {
   form.elements.ref.value = name;
   $('span', ref).textContent = name ? `참고 현장: ${name}` : '';
   ref.hidden = !name;
+  same.hidden = !name;
+  $('input', same).checked = Boolean(name);
+  $('i', same).textContent = name;
+  if (id) $('img', same).src = `img/${id}-1.webp`;
 };
 $('button', ref).addEventListener('click', () => setRef(''));
 $('.ask').addEventListener('click', () => {
-  setRef(data[openId].name);
+  setRef(data[openId].name, openId);
   view.close();
   $('#contact').scrollIntoView();
   const cat = $(`[data-id="${openId}"]`).closest('li').dataset.cat;
@@ -174,23 +179,26 @@ $('.ask').addEventListener('click', () => {
   goStep(1);
 });
 
-/* 세 단계로 나눠 한 번에 한 가지만 묻는다 */
+/* 단계로 나눠 한 번에 한 가지만 묻는다 */
 const steps = $$('.step', form), prog = $('.prog', form);
 let step = 1;
 const goStep = n => {
   step = n;
   steps.forEach((s, i) => { s.hidden = i !== n - 1; });
   prog.dataset.now = n;
-  $('.now', prog).textContent = `3단계 중 ${n}단계`;
+  $('.now', prog).textContent = `${steps.length}단계 중 ${n}단계`;
   status.textContent = '';
   $('h3', steps[n - 1]).focus({ preventScroll: true });
   const top = form.getBoundingClientRect().top;
   if (top < 0 || top > innerHeight * .4) form.scrollIntoView({ block: 'start' });
 };
-const STEP = { 1: ['space', 'size'], 2: [], 3: ['name', 'phone', 'agree'] };
+const STEP = { 1: ['space', 'size'], 2: ['mood'], 3: [], 4: ['name', 'phone', 'agree'] };
 const passStep = n => {
   const bad = STEP[n].filter(k => !check(k));
-  if (bad.length) (form.elements[bad[0]][0] || form.elements[bad[0]]).focus();
+  if (bad.length) {
+    const el = form.elements[bad[0]];
+    (el.length ? [...el].find(x => x.offsetParent) : el).focus();
+  }
   return !bad.length;
 };
 $$('.next', form).forEach(b => b.addEventListener('click', () => { if (passStep(step)) goStep(step + 1); }));
@@ -223,7 +231,7 @@ const drawPics = () => {
   }));
   $('.add', form).hidden = pics.length >= MAX;
   $('#t-pic').textContent = pics.length ? '사진 더 담기' : '사진 찍기 또는 고르기';
-  $('.next', steps[1]).textContent = pics.length ? '다음' : '사진 없이 다음';
+  $('.next', pick.closest('.step')).textContent = pics.length ? '다음' : '사진 없이 다음';
 };
 pick.addEventListener('change', () => {
   const files = [...pick.files];
@@ -249,6 +257,7 @@ phone.addEventListener('input', () => {
 const checks = {
   space: el => el.value ? '' : '업종을 하나 골라주세요.',
   size: el => el.value ? '' : '평수를 하나 골라주세요. 모르시면 ‘아직 몰라요’를 누르세요.',
+  mood: el => el.value ? '' : '스타일을 하나 골라주세요. 고르기 어려우시면 ‘추천받기’를 누르세요.',
   name: el => el.value.trim() ? '' : '이름을 적어주세요.',
   phone: el => /^0\d{8,10}$/.test(el.value.replace(/\D/g, '')) ? '' : '연락받을 번호를 끝까지 적어주세요. 예: 010-1234-5678',
   agree: el => el.checked ? '' : '동의해 주셔야 연락드릴 수 있습니다.'
@@ -271,7 +280,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   status.textContent = '';
   if (!passStep(step)) return;
-  if (step < 3) return goStep(step + 1);
+  if (step < steps.length) return goStep(step + 1);
   if (!window.FORM_URL) {
     status.textContent = '아직 문의 접수가 연결되지 않았습니다. 010-9980-0041로 전화 주시면 바로 상담해 드립니다.';
     return;
