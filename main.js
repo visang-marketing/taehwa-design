@@ -157,7 +157,8 @@ view.addEventListener('close', () => { view.classList.remove('doc', 'zoom'); doc
 $('.ba input').addEventListener('input', e => $('.ba-box').style.setProperty('--x', e.target.value + '%'));
 
 /* 문의 폼 */
-const form = $('#form'), ref = $('.ref'), status = $('.status'), send = $('.send');
+const form = $('#form'), ref = $('.ref'), status = $('.status', form), send = $('.send');
+const SPACE = { cafe: '카페·음식점', office: '사무실', shop: '매장', beauty: '뷰티·병원', etc: '그 밖의 공간' };
 const setRef = name => {
   form.elements.ref.value = name;
   $('span', ref).textContent = name ? `참고 현장: ${name}` : '';
@@ -168,7 +169,76 @@ $('.ask').addEventListener('click', () => {
   setRef(data[openId].name);
   view.close();
   $('#contact').scrollIntoView();
-  form.elements.name.focus({ preventScroll: true });
+  const cat = $(`[data-id="${openId}"]`).closest('li').dataset.cat;
+  if (!form.elements.space.value) form.elements.space.value = SPACE[cat];
+  goStep(1);
+});
+
+/* 세 단계로 나눠 한 번에 한 가지만 묻는다 */
+const steps = $$('.step', form), prog = $('.prog', form);
+let step = 1;
+const goStep = n => {
+  step = n;
+  steps.forEach((s, i) => { s.hidden = i !== n - 1; });
+  prog.dataset.now = n;
+  $('.now', prog).textContent = `3단계 중 ${n}단계`;
+  status.textContent = '';
+  $('h3', steps[n - 1]).focus({ preventScroll: true });
+  const top = form.getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * .4) form.scrollIntoView({ block: 'start' });
+};
+const STEP = { 1: ['space', 'size'], 2: [], 3: ['name', 'phone', 'agree'] };
+const passStep = n => {
+  const bad = STEP[n].filter(k => !check(k));
+  if (bad.length) (form.elements[bad[0]][0] || form.elements[bad[0]]).focus();
+  return !bad.length;
+};
+$$('.next', form).forEach(b => b.addEventListener('click', () => { if (passStep(step)) goStep(step + 1); }));
+$$('.prev', form).forEach(b => b.addEventListener('click', () => goStep(step - 1)));
+
+/* 공간 사진: 휴대폰에서 크기를 줄여 보낸다. 다시 그리면서 촬영 위치 정보도 지워진다 */
+const MAX = 3, pick = $('#pic'), pics = [], picErr = $('#e-pic');
+let working = Promise.resolve();
+const shrink = async file => {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .8);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
+const drawPics = () => {
+  $('.pics', form).replaceChildren(...pics.map((src, i) => {
+    const li = document.createElement('li'), off = Object.assign(document.createElement('button'), { type: 'button', textContent: '지우기' });
+    off.setAttribute('aria-label', `사진 ${i + 1} 지우기`);
+    off.addEventListener('click', () => { pics.splice(i, 1); picErr.textContent = ''; drawPics(); pick.focus(); });
+    li.append(Object.assign(new Image(), { src, alt: `담은 공간 사진 ${i + 1}` }), off);
+    return li;
+  }));
+  $('.add', form).hidden = pics.length >= MAX;
+  $('#t-pic').textContent = pics.length ? '사진 더 담기' : '사진 찍기 또는 고르기';
+  $('.next', steps[1]).textContent = pics.length ? '다음' : '사진 없이 다음';
+};
+pick.addEventListener('change', () => {
+  const files = [...pick.files];
+  pick.value = '';
+  picErr.textContent = '';
+  working = working.then(async () => {
+    const room = MAX - pics.length;
+    let failed = 0;
+    for (const f of files.slice(0, room)) {
+      try { pics.push(await shrink(f)); } catch { failed++; }
+    }
+    if (failed) picErr.textContent = '읽을 수 없는 사진이 있습니다. 다른 사진을 골라주시거나, 신청한 뒤 카톡으로 보내주세요.';
+    else if (files.length > room) picErr.textContent = '3장까지만 담았습니다.';
+    drawPics();
+  });
 });
 
 const phone = form.elements.phone;
@@ -177,6 +247,8 @@ phone.addEventListener('input', () => {
   if (d.startsWith('010')) phone.value = [d.slice(0, 3), d.slice(3, 7), d.slice(7)].filter(Boolean).join('-');
 });
 const checks = {
+  space: el => el.value ? '' : '업종을 하나 골라주세요.',
+  size: el => el.value ? '' : '평수를 하나 골라주세요. 모르시면 ‘아직 몰라요’를 누르세요.',
   name: el => el.value.trim() ? '' : '이름을 적어주세요.',
   phone: el => /^0\d{8,10}$/.test(el.value.replace(/\D/g, '')) ? '' : '연락받을 번호를 끝까지 적어주세요. 예: 010-1234-5678',
   agree: el => el.checked ? '' : '동의해 주셔야 연락드릴 수 있습니다.'
@@ -184,19 +256,22 @@ const checks = {
 const check = k => {
   const el = form.elements[k], msg = checks[k](el);
   $(`#e-${k}`).textContent = msg;
-  el.setAttribute('aria-invalid', Boolean(msg));
+  if (!el.length) el.setAttribute('aria-invalid', Boolean(msg));
   return !msg;
 };
 // 칸을 벗어날 때 안내문이 생기거나 사라지면 화면이 밀려 다음 터치가 빗나간다. 그래서 입력하는 동안에만 지운다.
-Object.keys(checks).forEach(k => form.elements[k].addEventListener('input', e => {
-  if (e.target.getAttribute('aria-invalid') === 'true' && !checks[k](e.target)) check(k);
-}));
+Object.keys(checks).forEach(k => {
+  const el = form.elements[k];
+  (el.length ? [...el] : [el]).forEach(x => x.addEventListener('input', () => {
+    if ($(`#e-${k}`).textContent && !checks[k](el)) check(k);
+  }));
+});
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   status.textContent = '';
-  const bad = Object.keys(checks).filter(k => !check(k));
-  if (bad.length) return form.elements[bad[0]].focus();
+  if (!passStep(step)) return;
+  if (step < 3) return goStep(step + 1);
   if (!window.FORM_URL) {
     status.textContent = '아직 문의 접수가 연결되지 않았습니다. 010-9980-0041로 전화 주시면 바로 상담해 드립니다.';
     return;
@@ -206,10 +281,19 @@ form.addEventListener('submit', async e => {
   send.disabled = true;
   send.textContent = '보내는 중입니다';
   try {
+    await working;
+    pics.forEach((src, i) => body.set(`photo${i + 1}`, src.split(',')[1].replaceAll('+', '-').replaceAll('/', '_')));
     const res = await fetch(window.FORM_URL, { method: 'POST', body });
     if (!(await res.json()).ok) throw new Error('rejected');
     const done = $('.done');
-    $('span', done).textContent = { 전화: '전화로', 문자: '문자로', 카카오톡: '카카오톡으로' }[form.elements.reply.value];
+    const call = form.elements.call.value;
+    $('.d-call', done).textContent = call === '문자 먼저'
+      ? '영업일 기준 24시간 안에 문자로 먼저 연락드립니다.'
+      : `시안 방향을 정하려고 ${call === '언제든' ? '' : call + '에 '}짧게 전화드립니다. 영업일 기준 24시간 안에 연락드립니다.`;
+    $('.d-pic', done).textContent = pics.length
+      ? `보내주신 사진 ${pics.length}장으로 시안을 만들어 예상 견적 범위와 함께 보내드립니다.`
+      : '공간 사진을 카톡으로 보내주시면 그 사진에 시안을 입혀 보내드립니다.';
+    $('.d-kakao', done).hidden = pics.length > 0;
     form.hidden = true;
     done.hidden = false;
     done.focus();
@@ -217,13 +301,14 @@ form.addEventListener('submit', async e => {
     status.textContent = '전송이 되지 않았습니다. 적으신 내용은 그대로 있으니 다시 눌러주시거나 010-9980-0041로 전화 주세요.';
   } finally {
     send.disabled = false;
-    send.textContent = '견적 문의 보내기';
+    send.textContent = '무료 시안 받기';
   }
 });
 
 /* 접수 주소가 없으면 폼 대신 전화·카톡만 보여 준다 */
 if (!window.FORM_URL) {
   $('#contact').classList.add('noform');
+  $('#contact h2').textContent = '견적 문의';
   $('#contact .big').textContent = '전화나 카톡으로 편하게 문의해 주세요.';
 }
 
