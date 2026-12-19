@@ -203,6 +203,10 @@ const passStep = n => {
 };
 $$('.next', form).forEach(b => b.addEventListener('click', () => { if (passStep(step)) goStep(step + 1); }));
 $$('.prev', form).forEach(b => b.addEventListener('click', () => goStep(step - 1)));
+// 스타일은 하나만 고르면 되니, 손가락이나 마우스로 누르면 '다음'을 찾아 내려가지 않아도 넘어간다. 키보드로 고를 때는 그대로 둔다.
+$('.moods', form).addEventListener('click', e => {
+  if (e.detail) setTimeout(() => { if (step === 2 && form.elements.mood.value) goStep(3); }, 280);
+});
 
 /* 공간 사진: 휴대폰에서 크기를 줄여 보낸다. 다시 그리면서 촬영 위치 정보도 지워진다 */
 const MAX = 3, pick = $('#pic'), pics = [], picErr = $('#e-pic');
@@ -289,10 +293,12 @@ form.addEventListener('submit', async e => {
   body.set('from', new URLSearchParams(location.search).get('utm_source') || document.referrer || '직접 방문');
   send.disabled = true;
   send.textContent = '보내는 중입니다';
+  // 응답이 끝내 오지 않으면 '보내는 중'에 갇히지 않게 1분 뒤 멈추고 전화번호를 안내한다
+  const stop = new AbortController(), late = setTimeout(() => stop.abort(), 60000);
   try {
     await working;
     pics.forEach((src, i) => body.set(`photo${i + 1}`, src.split(',')[1].replaceAll('+', '-').replaceAll('/', '_')));
-    const res = await fetch(window.FORM_URL, { method: 'POST', body });
+    const res = await fetch(window.FORM_URL, { method: 'POST', body, signal: stop.signal });
     if (!(await res.json()).ok) throw new Error('rejected');
     const done = $('.done');
     const call = form.elements.call.value;
@@ -309,6 +315,7 @@ form.addEventListener('submit', async e => {
   } catch {
     status.textContent = '전송이 되지 않았습니다. 적으신 내용은 그대로 있으니 다시 눌러주시거나 010-9980-0041로 전화 주세요.';
   } finally {
+    clearTimeout(late);
     send.disabled = false;
     send.textContent = '무료 시안 받기';
   }

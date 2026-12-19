@@ -1,5 +1,3 @@
-@font-face{font-family:Freesentation;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2) format("woff2")}
-@font-face{font-family:Freesentation;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2) format("woff2")}
 :root{
   --night:#0b0c0e;--ink:#15171b;--sub:#565b64;--line:#d9dce1;--paper:#fff;--fog:#f3f4f6;--navy:#14246e;--navy-d:#0d1950;--red:#b3261e;
   --sans:Freesentation,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--latin:"Bodoni Moda","Didot",serif;
@@ -198,7 +196,8 @@ dialog footer{padding:8px var(--gut) calc(16px + env(safe-area-inset-bottom))}.n
 .row .prev{flex:none;padding:0 22px;font-size:18px;border:1px solid #8b919d;background:#fff}
 .lab{font-weight:700;margin-bottom:8px}.hint{font-size:16px;line-height:1.5;color:var(--sub);margin-top:10px}
 .f label.add{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;min-height:96px;margin:0;border:1.5px dashed #6b717c;border-radius:8px;background:var(--fog);font-size:18px}
-.f label.add[hidden]{display:none}.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;padding:0}
+.f label.add[hidden]{display:none}/* 숨긴 파일 칸에도 브라우저 기본 글자("선택된 파일 없음")가 들어 있다. 이 글자 때문에 큰 글꼴을 받지 않게 기기 글꼴로 둔다 */
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;padding:0;font-family:sans-serif}
 .add:has(:focus-visible){outline:3px solid #8ea2ff;outline-offset:2px}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pics:not(:empty){margin-bottom:10px}
 .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.pics button{width:100%;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
